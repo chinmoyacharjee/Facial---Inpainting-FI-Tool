@@ -31,6 +31,11 @@
 # which_iter: latest
 #
 # }
-from Fi_model import FI
+import Fill as fill
+import Fi_model
 if __name__ == "__main__":
-    fi = FI()
+    fill.init_fill()
+    # fi = Fi_model.FI()
+    # fi.save_dict()
+    # fi.save_dict()
+    # fi.check_value()
