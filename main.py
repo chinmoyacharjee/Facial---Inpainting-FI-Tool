@@ -32,5 +32,17 @@
 #
 # }
 from Fi_model import FI
+import inspect
+from network_architecture.Encoder import Encoder
+import torch
+def test():
+    attributes = inspect.getmembers(Encoder(), lambda a:not(inspect.isroutine(a)))
+    print("==========")
+    print(attributes)
+    print("==========")
+    for param in Encoder().parameters():
+        if isinstance(param, torch.Tensor):
+            print(param)
 if __name__ == "__main__":
-    fi = FI()
+    # fi = FI(False)
+    test()

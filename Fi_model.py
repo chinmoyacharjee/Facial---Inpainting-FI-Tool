@@ -4,6 +4,8 @@ from torch import nn
 from loss.GanLoss import GANLoss
 import itertools
 import task
+from torch.optim import lr_scheduler
+
 """
 lambda_g: 1.0
 lambda_kl: 20.0
@@ -33,14 +35,19 @@ class FI():
             self.GANloss = GANLoss()
             self.opt_generator = torch.optim.Adam(
                 itertools.chain(filter(lambda p: p.requires_grad, self.generator.parameters()),
-                                 (lambda p: p.requires_grad, self.encoder.parameters())), lr=0.0001,
-                betas=(0.0, 0.999))
+                                (lambda p: p.requires_grad, self.encoder.parameters())), lr=0.0001, betas=(0.0, 0.999))
             self.opt_discriminator = torch.optim.Adam(
                 itertools.chain(filter(lambda p: p.requires_grad, self.discriminator.parameters()),
-                                filter(lambda p: p.requires_grad, self.discriminator_rec.parameters())),
-                lr=0.0001, betas=(0.0, 0.999))
-            self.optimizers = [self.opt_generator, self.opt_generator]
+                                filter(lambda p: p.requires_grad, self.discriminator_rec.parameters())), lr=0.0001, betas=(0.0, 0.999))
+            self.optimizers = [self.opt_generator, self.opt_discriminator]
 
+        self.schedule()
+
+    def schedule(self):
+        def lambda_rule(epoch):
+            lr_l = 1.0 - max(0, epoch + 1 + 1 + 1 - 5000000) / float(0 + 1)
+            return lr_l
+        self.schedulers = [lr_scheduler.LambdaLR(optimizer, lr_lambda=lambda_rule) for optimizer in self.optimizers]
 
     def data(self, input):
 
@@ -204,3 +211,9 @@ class FI():
         a = getattr(self, 'pths')
         print(a)
 
+    def update_learning_rate(self):
+        """Update learning rate"""
+        for scheduler in self.schedulers:
+            scheduler.step()
+        lr = self.optimizers[0].param_groups[0]['lr']
+        print('learning rate=%.7f' % lr)

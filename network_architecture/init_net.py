@@ -28,7 +28,7 @@ def print_network(net):
     print('total number of parameters: %.3f M' % (num_params/1e6))
 
 
-def init_net(net, gpu_ids=[]):
+def init_net(net, gpu_ids=[0]):
     """print the network structure and initial the network"""
     print_network(net)
 
