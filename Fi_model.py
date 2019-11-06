@@ -2,6 +2,7 @@
 from network_architecture.init_net import *
 import os
 import torch
+import sys
 class FI():
     def __init__(self):
         self.pths = ['encoder' , 'generator', 'discriminator', 'discriminator_rec']
@@ -95,8 +96,12 @@ class FI():
     def load_models(self):
         net = None
         for pth in self.pths:
+            print(os.path.dirname(sys.argv[0])
+)
+            # print(os.listdir('../'))
+
             network = pth + '.pth'
-            network_path = os.path.join('./models/', network)
+            network_path = os.path.join('../models/', network)
             net = getattr(self, pth)
             net.load_state_dict(torch.load(network_path))
             # net.cuda()

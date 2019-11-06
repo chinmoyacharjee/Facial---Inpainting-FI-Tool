@@ -1,0 +1,40 @@
+.sidenav {
+    height: 100%;
+    width: 60px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: rgb(41, 44, 49);
+    overflow-x: hidden;
+    padding-top: 20px;
+    
+    
+  }
+
+  .main {
+    margin-left: 160px; /* Same as the width of the sidenav */
+    font-size: 28px; /* Increased text to enable scrolling */
+    padding: 0px 10px;
+  }
+
+  .footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 60px;
+    color: white;
+    text-align: right;
+  }
+
+  #editCanvasArea, #resultCanvasArea{
+    -webkit-box-shadow: 0px 0px 53px 7px rgba(59,58,59,1);
+    -moz-box-shadow: 0px 0px 53px 7px rgba(59,58,59,1);
+    box-shadow: 0px 0px 53px 7px rgba(59,58,59,1);
+  }
+  
+  @media screen and (max-height: 450px) {
+    .sidenav {padding-top: 15px;}
+    .sidenav a {font-size: 18px;}
+  }
