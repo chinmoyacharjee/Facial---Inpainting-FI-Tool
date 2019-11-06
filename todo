@@ -1,0 +1,5 @@
+Todays task:
+1. select pic and convert it and show it to the user without storing it.
+2. send both truth and mask, fill the image and send the result to user.
+3. canvas and background picture should be aligned.
+4. all the functionalities such as eraser, rectangle make it work
