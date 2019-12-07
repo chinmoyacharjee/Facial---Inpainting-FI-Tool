@@ -7,10 +7,6 @@ document.getElementById('canvasarea').style.paddingBottom = "0px";
 
 var canvasDivWidth = document.getElementById('canvasarea').offsetWidth;
 var canvasDivHeight = document.getElementById('canvasarea').offsetHeight;
-//
-// canvas.setAttribute('width', canvasDivWidth);
-// canvas.setAttribute('height', canvasDivHeight);
-
 
 canvas.style.width ='100%';
 canvas.style.height='100%';
@@ -251,7 +247,7 @@ function rectangle() {
             right:Math.max(startX,mouseX),
             top:Math.min(startY,mouseY),
             bottom:Math.max(startY,mouseY),
-        }
+        };
 
         drawAll();
 

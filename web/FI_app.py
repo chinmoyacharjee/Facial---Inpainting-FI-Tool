@@ -12,8 +12,8 @@ model = fills.init_model()
 
 @app.route('/')
 def index():
-    return render_template('index2.html')
 
+    return render_template('index2.html')
 
 
 @app.route('/fill', methods=["POST"])
@@ -42,10 +42,11 @@ def transform_img():
     data = {
         "transformed_img" : "data:image/png;base64," + base64_str.decode("utf-8"),
         "file_path": file_path
-    }
+    }   
     return jsonify(data)
 
 
 if __name__ == "__main__":
     app.run(debug=True)
 
+# http://perfectionkills.com/exploring-canvas-drawing-techniques/
