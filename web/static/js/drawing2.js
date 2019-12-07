@@ -18,7 +18,6 @@ var ctx = canvas.getContext("2d");
 
 var removeRectangleInLine = 0;
 
-console.log("called");
 
 function lines(isErase) {
   if (removeRectangleInLine == 1) {
