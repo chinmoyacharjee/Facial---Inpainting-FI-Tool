@@ -12,8 +12,26 @@ model = fills.init_model()
 
 @app.route('/')
 def index():
+    return render_template('index copy.html')
 
-    return render_template('index2.html')
+@app.route('/crop')
+def crop():
+    return render_template('crop.html')
+
+@app.route('/temp', methods=["POST"])
+def temp():
+    img_truth_data = request.form.get('file_data')
+    img_truth_data_split = img_truth_data.split(',')[1]
+    print(img_truth_data_split)
+    base64_str, file_path = fills.transform_truth_image(str(img_truth_data_split))
+
+    data = {
+        "transformed_img": "data:image/png;base64," + base64_str.decode("utf-8"),
+        "file_path": file_path
+    }
+    print(data)
+    return render_template('index copy.html', transform_img = "data:image/png;base64," + base64_str.decode("utf-8"), file_path = file_path)
+
 
 
 @app.route('/fill', methods=["POST"])
