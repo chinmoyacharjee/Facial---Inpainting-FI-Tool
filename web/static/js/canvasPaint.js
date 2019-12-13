@@ -848,6 +848,21 @@ $(document).ready(function(){
         });
     };
     $("#fill").click(function () {
+
+        var div = $('<div id="div"></div>');
+        var img = $('<img id=".." style="margin: 10px; border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
+        console.log(canvas.toDataURL("image/png"));
+        img.attr('src', canvas.toDataURL("image/png"));
+        img.attr('width', "100");
+        img.attr('height', "100");
+        img.css("margin", "10px");
+        div.css("border-color", "white");
+        div.css("border-width", "5px");
+        div.css("border-radius", "2px");
+        div.css("background-color", "red");
+        img.appendTo(div);
+        div.appendTo('#history');
+
         var mask = canvas.toDataURL();
         $.ajax({
             type: "POST",
@@ -876,21 +891,21 @@ $(document).ready(function(){
 
     });
 
-    $("#tempbtn").click(function () {
-        var div = $('<div id="div"></div>');
-        var img = $('<img id=".." style="margin: 10px; border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
-        console.log(canvas.toDataURL("image/png"));
-        img.attr('src', canvas.toDataURL("image/png"));
-        img.attr('width', "100");
-        img.attr('height', "100");
-        img.css("margin", "10px");
-        div.css("border-color", "white");
-        div.css("border-width", "5px");
-        div.css("border-radius", "2px");
-        div.css("background-color", "red");
-        img.appendTo(div);
-        div.appendTo('#history');
-    })
+    // $("#tempbtn").click(function () {
+    //     var div = $('<div id="div"></div>');
+    //     var img = $('<img id=".." style="margin: 10px; border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
+    //     console.log(canvas.toDataURL("image/png"));
+    //     img.attr('src', canvas.toDataURL("image/png"));
+    //     img.attr('width', "100");
+    //     img.attr('height', "100");
+    //     img.css("margin", "10px");
+    //     div.css("border-color", "white");
+    //     div.css("border-width", "5px");
+    //     div.css("border-radius", "2px");
+    //     div.css("background-color", "red");
+    //     img.appendTo(div);
+    //     div.appendTo('#history');
+    // })
 
 });
 
