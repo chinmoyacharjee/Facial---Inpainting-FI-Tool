@@ -46,26 +46,26 @@
           <div class="col-8" id="editCanvasArea">
             <canvas id="stcanvas" width="580" height="500" style="cursor: move;"></canvas>
             <div class="row">
-              <div class="col-12">
-                <div style="padding-top: 15px;">
-                  <button class="btn btn-success" id="zoom_in">
+              <div>
+                <div style=" background-color: #0f6848;">
+                  <button class="btn" style="background-color: transparent" id="zoom_in">
                     <i class="fas fa-search-plus fa-1x text-white-100"
                        style="color: whitesmoke;"
                     ></i>
                   </button>
-                  <button class="btn btn-success" id="zoom_out">
+                  <button class="btn" style="background-color: transparent" id="zoom_out">
                     <i class="fas fa-search-minus fa-1x text-white-100" style="color: whitesmoke;"> </i>
                   </button>
-                  <input type="number" id="img_resize" value="0"  min="-1500" max="1500"  style="width: 66px;">
-                  <button class="btn btn-success" id="right_rotate">
+                  <input type="number" id="img_resize" value="0"  min="-1500" max="1500"  style="text-align: center; background-color:transparent; color: white; width: 66px; border-top: 1px; border-left: 1px; border-right: 1px;">
+                  <button class="btn" style="background-color: transparent" id="right_rotate">
                     <i class="fas fa-undo fa-1x text-white-100" style="color: whitesmoke;"></i>
                   </button>
-                  <button class="btn btn-success" id="left_rotate">
+                  <button class="btn"  style="background-color: transparent" id="left_rotate">
                     <i class="fas fa-redo fa-1x text-white-100" style="color: whitesmoke;"></i>
                   </button>
-                  <input type="number" id="img_rotate" value="0" min="-360" max="360" style="width: 66px" style="height: 10px;">
+                  <input type="number" id="img_rotate" value="0" min="-360" max="360" style="text-align: center; background-color:transparent; color: white; width: 66px; border-top: 1px; border-left: 1px; border-right: 1px;" >
                   <div class="choose_file">
-                    <button type="button" class="btn btn-danger" style="width: 250px">Upload
+                    <button type="button" class="btn btn-danger" style="margin-top: -2px; width: 250px">Upload
                       <i class="fas fa-upload fa-1x text-white-100"
                          style="color: whitesmoke;"
                       ></i>
@@ -73,7 +73,6 @@
                     <input name="img" type="file" id="file" accept="image/*" />
                   </div>
                 </div>
-                <br>
 
                 <canvas id="hidden_canvas" width="580" height="500" hidden></canvas>
 
@@ -88,7 +87,10 @@
             <canvas id="croppedCanvas" width="362" height= "362"></canvas>
             <form method="post" action="/temp">
               <input type="text" id="file_data"  name="file_data" hidden>
-              <button type="submit" id= "cropbtn" class="btn btn-danger" style="margin-right: -92px; float: right;">Next </button>
+              <button type="submit" id= "cropbtn" class="btn btn-danger" style="margin-right: -98px; float: right;">Crop
+                <i class="fas fa-crop fa-1x text-white-100"
+                   style="color: whitesmoke;"
+                ></i></button>
             </form>
           </div>
         </div>
@@ -104,9 +106,5 @@
 <script src='http://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js'></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 <script src="{{url_for('static', filename='js/crop.js')}}"></script>
-<script>
-
-</script>
-
 </body>
 </html>

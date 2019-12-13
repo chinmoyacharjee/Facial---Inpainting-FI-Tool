@@ -1,126 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Beckham - Free Bootstrap 4 Template by Colorlib</title>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    <title></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
 
-  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,700" rel="stylesheet"/>
-  <link href="{{url_for('static', filename='vendors2/css/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css"/>
-  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,700" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
 
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/open-iconic-bootstrap.min.css')}}" />
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/animate.css')}}" />
+    <link href="{{url_for('static', filename='vendors2/css/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+          rel="stylesheet" />
 
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.carousel.min.css')}}" />
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.theme.default.min.css')}}" />
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/magnific-popup.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/open-iconic-bootstrap.min.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/animate.css')}}" />
 
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/aos.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.carousel.min.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.theme.default.min.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/magnific-popup.css')}}" />
 
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/ionicons.min.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/aos.css')}}" />
 
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/bootstrap-datepicker.css')}}" />
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/jquery.timepicker.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/ionicons.min.css')}}" />
 
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/flaticon.css')}}" />
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/icomoon.css')}}" />
-  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/style.css')}}" />
-  <link rel="stylesheet" href="{{url_for('static', filename='css/fi.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/bootstrap-datepicker.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/jquery.timepicker.css')}}" />
+
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/flaticon.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/icomoon.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/style.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='css/fi.css')}}" />
+
 </head>
 
 <body>
 <section class="ftco-section">
-  <div class="sidenav" style="margin: auto;">
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <div class="splitter"></div>
-
-
-    <select class="selectpicker" id="idLineSize">
-      <option value=1>small</option>
-      <option value=3>medium</option>
-      <option value=6>large</option>
-      <option value=10>xlarge</option>
-    </select>
-    <span data-toggle="buttons"></span>
-  </div>
-  <div class="container">
-    <h2 style="text-align: center;">Facial Inpainting</h2>
-    <div class="row">
-      <div class="col-md-12">
-        <div class="row">
-          <input hidden type="text" id="transformed_img" value="{{transform_img}}">
-          <input hidden type="text" id="file_path" value="{{file_path}}">
-
-          <div class="col-4" id="editCanvasArea" style="background-color: transparent; position: relative;">
-            <canvas id="myCanvas" height="400" width="380" style="background-color: transparent;"></canvas>
-            <button class="btn" id="idRadioPen" style="background-color: transparent;">
-      <i
-              class="fas fa-paint-brush fa-2x text-white-100"
-              style="color: whitesmoke;"
-      ></i>
-    </button>
-    <button class="btn" id="idRadioErase" style="background-color: transparent;">
-      <i
-              class="fas fa-eraser fa-2x text-white-100"
-              style="color: whitesmoke;"
-      ></i>
-    </button>
-    <button class="btn" id="idRadioRect" style="background-color: transparent;">
-      <i
-              class="fas fa-square fa-2x text-white-100"
-              style="color: whitesmoke;"
-      ></i>
-    </button>
-    <button class="btn" id="idRadioCircle" style="background-color: transparent;">
-      <i
-              class="fas fa-circle fa-2x text-white-100"
-              style="color: whitesmoke;"
-      ></i>
-    </button>
-    <button class="btn" id="btnUndo" style="background-color: transparent;">
-      <i
-              class="fas fa-undo fa-2x text-white-100"
-              style="color: whitesmoke;"
-      ></i>
-    </button>
-    <button class="btn" id="btnRedo" style="background-color: transparent;">
-      <i
-              class="fas fa-redo fa-2x text-white-100"
-              style="color: whitesmoke;"
-      ></i>
-    </button>
-    <button class="btn" id="btnClear" style="background-color: transparent;">
-      <i
-              class="fas fa-times fa-2x text-white-100"
-              style="color: whitesmoke;"
-      ></i>
-    </button>
-          </div>
-          <div class="col-4" id="." ><button class="btn btn-danger" id="fill">Reconstruct</button></div>
-
-          <div class="col-4" id="resultCanvasArea" style="background-color: transparent;">
-            <canvas id="resultCanvas" style="background-color: transparent" ></canvas>
-          </div>
+    <div class="sidenav" id="history" style="margin: auto;">
+        <h4 style="text-align: center">Mask History</h4>
+        <hr>
+        <div class="col-12">
+            <!--<img src="{{url_for('static', filename='img/182839.jpg')}}" width="100" height="100">-->
+            <!--<hr>-->
 
         </div>
-      </div>
     </div>
-  </div>
+    <div class="container">
+        <!--<h2 style="text-align: center;">Facial Inpainting</h2>-->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <input hidden type="text" id="transformed_img" value="{{transform_img}}">
+                    <input hidden type="text" id="file_path" value="{{file_path}}">
+                    <div class="col-1" id="0" ></div>
+
+                    <div class="col-4" id="editCanvasArea" style="background-color: transparent; position: relative;">
+                        <canvas id="myCanvas" height="400" width="380" style="background-color: transparent;"></canvas>
+                        <!--<div class="row">-->
+                        <!--<div >-->
+                        <div class="col-12" style="background-color: rgba(15, 104, 72, 0.3); padding: 0;">
+                            <button class="btn" id="idRadioPen" style="background-color: transparent;">
+                                <i class="fas fa-paint-brush fa-1x" style="color: whitesmoke;"></i>
+                            </button>
+                            <!--<button class="btn" id="idRadioErase" style="background-color: transparent;">-->
+                            <!--<i-->
+                            <!--class="fas fa-eraser fa-2x text-white-100"-->
+                            <!--style="color: whitesmoke;"-->
+                            <!--&gt;</i>-->
+                            <!--</button>-->
+
+                            <button class="btn" id="idRadioRect" style="background-color: transparent;">
+                                <i class="fas fa-square fa-1x text-white-100" style="color: whitesmoke;" ></i>
+                            </button>
+                            <button class="btn" id="idRadioCircle" style="background-color: transparent;">
+                                <i class="fas fa-circle fa-1x text-white-100" style="color: whitesmoke;" ></i>
+                            </button>
+                            <button class="btn" id="btnUndo" style="background-color: transparent;">
+                                <i class="fas fa-undo fa-1x text-white-100" style="color: whitesmoke;" ></i>
+                            </button>
+                            <button class="btn" id="btnRedo" style="background-color: transparent;">
+                                <i class="fas fa-redo fa-1x text-white-100" style="color: whitesmoke;" ></i>
+                            </button>
+                            <button class="btn" id="btnClear" style="background-color: transparent;">
+                                <i class="fas fa-times fa-1x text-white-100" style="color: whitesmoke;"></i>
+                            </button>
+                            <!--<input style="width: 35px;">-->
+                            <button class="btn btn-danger" id="fill" style="color:white; width: 108px;"> FIll
+                                <i class="fas fa-paint-roller fa-1x" style="color: whitesmoke;"></i>
+                            </button>
+                        </div>
+                        <!--<div id="resize"></div>-->
+                        <!--<br>-->
+                        <div>
+                            <div style="color: white">Brush Size: <span id="brush_value">5</span></div>
+                            <div id="resize"></div>
+                            <input hidden type="text" value="5" id="idLineSize">
+                        </div>
+                    </div>
+                    <div class="col-2" id="1" ></div>
+
+                    <div class="col-4" id="resultCanvasArea" style="background-color: transparent;">
+                        <canvas id="resultCanvas" style="background-color: transparent" ></canvas>
+                                                    <button class="btn btn-danger" id="tempbtn">test</button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
+<!--brush_size-->
 
 <script src="{{url_for('static', filename='vendors2/js/jquery.min.js')}}"></script>
 <script src="{{url_for('static', filename='vendors2/js/jquery-migrate-3.0.1.min.js')}}"></script>
 <script src="{{url_for('static', filename='vendors2/js/popper.min.js')}}"></script>
 <script src="{{url_for('static', filename='vendors2/js/bootstrap.min.js')}}"></script>
 <script src="{{url_for('static', filename='vendors2/js/jquery.easing.1.3.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"
+        integrity="sha256-T0Vest3yCU7pafRw9r+settMBX6JkKN06dqBnpQ8d30=" crossorigin="anonymous"></script>
 <script src="{{url_for('static', filename='vendors2/js/jquery.waypoints.min.js')}}"></script>
 <script src="{{url_for('static', filename='vendors2/js/jquery.stellar.min.js')}}"></script>
 <script src="{{url_for('static', filename='vendors2/js/owl.carousel.min.js')}}"></script>
@@ -135,5 +133,9 @@
 <script src="{{url_for('static', filename='vendors2/js/main.js')}}"></script>
 <script src="{{url_for('static', filename='js/base.js')}}"></script>
 <script src="{{url_for('static', filename='js/canvasPaint.js')}}"></script>
+<script>
+
+</script>
+
 </body>
 </html>
