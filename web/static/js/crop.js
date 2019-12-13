@@ -51,7 +51,7 @@ function make_pic(ctx) {
         croppedctx.clearRect(0, 0, 500, 500);
 
         mask_image = new Image();
-        mask_image.src = '.ss./img/crop_rect3.png';
+        mask_image.src = 'static/img/crop_rect3.png';
         ctx.drawImage(mask_image, 40, 0, 500, 500)
         ctx.save();
         pic_image = new Image();
@@ -62,19 +62,10 @@ function make_pic(ctx) {
         ctx.translate(stcanvas.width/2, stcanvas.height/2);
 
         ctx.rotate($('#rotat').slider('value') * Math.PI / 360);
-        // hiddenctx.rotate($('#rotat').slider('value') * Math.PI / 360);
         ctx.globalCompositeOperation = "destination-over";
-        // hiddenctx.globalCompositeOperation = "destination-over";
-
         ctx.drawImage(pic_image, -stcanvas.width / 2 + moveXAmount, -stcanvas.height / 2 + moveYAmount, im_width, im_height);
-        
-        // hiddenctx.drawImage(pic_image, -hiddenCanvas.width / 2 + (moveXAmount -290), -hiddenCanvas.height / 2 + (moveYAmount - 250), im_width, im_height);
-        
         croppedctx.drawImage(stcanvas, 182-(115-40)+1, 118-50+1, 400, 400, 0, 0, 400, 400);
-
-        // croppedctx.drawImage(hiddenCanvas, 116, 51, 348, 348, 0, 0, 350, 350);        
         ctx.restore();
-        // hiddenctx.restore();
     }
 }
 
@@ -216,14 +207,14 @@ $("#file").on("change", function(){
             src = e.target.result;
             imageSelected = true;  
             make_pic(ctx);
-            $("#croppedCanvas").css('background', "url('../img/abstract.png')");
+            $("#editCanvasArea").css('background', "url('static/img/abstract.png')");
             $("#editCanvasArea").css('background-repeat', "no-repeat");
             $("#editCanvasArea").css('background-size', "cover");
             $("#editCanvasArea").css('-webkit-background-size', "cover");
             $("#editCanvasArea").css('-moz-background-size', "cover");
             $("#editCanvasArea").css('-o-background-size', "cover");
 
-            $("#croppedCanvas").css('background', "url('../img/abstract.png')");
+            $("#croppedCanvas").css('background', "url('static/img/abstract.png')");
             $("#croppedCanvas").css('background-repeat', "no-repeat");
             $("#croppedCanvas").css('background-size', "cover");
             $("#croppedCanvas").css('-webkit-background-size', "cover");

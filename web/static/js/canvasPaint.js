@@ -52,7 +52,7 @@ $(document).ready(function(){
         movingShape: undefined,
         nextObject: "pen",
         nextColor: "white",
-        nextWidth: 1,
+        nextWidth: 5,
         isDrawing: false,
         moveX: undefined,
         moveY: undefined,
@@ -864,6 +864,33 @@ $(document).ready(function(){
         });
     });
 
+    $("#resize").slider({
+        value: 5,
+        min: 5,
+        max: 20,
+        step: 1,
+        slide: function (event, ui) {
+            $("#idLineSize").val(ui.value);
+            $("#brush_value").html(ui.value);
+        }
+
+    });
+
+    $("#tempbtn").click(function () {
+        var div = $('<div id="div"></div>');
+        var img = $('<img id=".." style="margin: 10px; border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
+        console.log(canvas.toDataURL("image/png"));
+        img.attr('src', canvas.toDataURL("image/png"));
+        img.attr('width', "100");
+        img.attr('height', "100");
+        img.css("margin", "10px");
+        div.css("border-color", "white");
+        div.css("border-width", "5px");
+        div.css("border-radius", "2px");
+        div.css("background-color", "red");
+        img.appendTo(div);
+        div.appendTo('#history');
+    })
 
 });
 
