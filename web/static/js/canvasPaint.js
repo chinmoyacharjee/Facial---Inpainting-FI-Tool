@@ -858,6 +858,7 @@ $(document).ready(function(){
             }
         });
     };
+    var solutionCount = 0;
 
     $("#fill").click(function () {
         $("#download_truth").prop('disabled', true);
@@ -869,6 +870,11 @@ $(document).ready(function(){
 
         var hist = canvas.toDataURL("image/png");
         $("#download_mask").attr('href', hist);
+
+        $('.solution_btn').remove();
+        var solutionArr = [];
+
+        clearInterval(solutionCaller);
 
         if(hist!==blankCanvasStr){
             if(history.includes(hist)){
@@ -892,7 +898,6 @@ $(document).ready(function(){
                     img.attr('width', "100");
                     img.attr('height', "100");
                     div.css("margin", "4px");
-
                     img.appendTo(div);
                     div.appendTo('#history');
                 }
@@ -915,11 +920,57 @@ $(document).ready(function(){
                 $("#fill_btn_loader1").hide();
                 $("#download_btn_icon").show();
                 $("#fill_icon").show();
-
                 $("#download_truth").attr('href', data.final_data);
 
+                var id = "solution:" + solutionCount++;
+                var div = $('<div class="btn solution_btn" style="background-color: transparent; border-width: 1px; border-color: rgba(255, 255, 255, .3)"></div>');
+                var img = $('<img style="border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
+                img.attr('id', id);
+                img.attr('class', 'solution_img');
+                img.attr('src', data.final_data);
+                img.attr('width', "100");
+                img.attr('height', "100");
+                div.css("margin", "4px");
+                img.appendTo(div);
+                div.appendTo('#solutions');
+
+                solutionArr.push(data.final_data);
             }
         });
+
+        setInterval(function () {
+            clearInterval(solutionCaller);
+        }, 10000);
+
+        var solutionCaller = setInterval(function () {
+            $.ajax({
+                type: "POST",
+                url: "/fill",
+                data: {
+                    'img_truth':img_truth_tranform,
+                    'mask': mask,
+                    'file_path': file_path
+                },
+                success: function(data){
+                    if(solutionArr.includes(data.final_data) !==true){
+                        var id = "solution:" + solutionCount++;
+                        var div = $('<div class="btn solution_btn" style="background-color: transparent; border-width: 1px; border-color: rgba(255, 255, 255, .3)"></div>');
+                        var img = $('<img style="border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
+                        img.attr('id', id);
+                        img.attr('class', 'solution_img');
+                        img.attr('src', data.final_data);
+                        img.attr('width', "100");
+                        img.attr('height', "100");
+                        div.css("margin", "4px");
+                        img.appendTo(div);
+                        div.appendTo('#solutions');
+                    }
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+            });
+        },2000);
     });
 
 
@@ -932,6 +983,12 @@ $(document).ready(function(){
             $("#idLineSize").val(ui.value);
             $("#brush_value").html(ui.value);
         }
+    });
+    $(document).on('click','.solution_btn',function(e){
+        var idClicked = e.target.id;
+        var imgsrc = document.getElementById(idClicked).src;
+        $("#resultCanvasArea").css('background', 'url(' + imgsrc + ')');
+        $('#resultCanvasArea').css('backgroundSize', 'cover');
     });
 });
 
