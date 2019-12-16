@@ -12,7 +12,7 @@ model = fills.init_model()
 
 @app.route('/')
 def index():
-    return render_template('index copy.html')
+    return render_template('index.html')
 
 @app.route('/crop')
 def crop():

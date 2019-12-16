@@ -1,4 +1,9 @@
 $(document).ready(function(){
+    $("#fill_loader").hide();
+    $("#fill_btn_loader").hide();
+    $("#fill_btn_loader1").hide();
+
+
 
     var editCanvasArea = document.getElementById("editCanvasArea");
     editCanvasArea.style.width = "400px";
@@ -19,14 +24,18 @@ $(document).ready(function(){
     $('#resultCanvasArea').css('backgroundSize', 'cover');
     var file_path = $("#file_path").val();
 
-    var canvas = document.getElementById("myCanvas");
-    // canvas.style.height = "400px";
-    // canvas.style.width = "380px";
 
+    var canvas = document.getElementById("myCanvas");
     var ctx = canvas.getContext("2d");
 
     var canvas = document.getElementById("myCanvas");
     var context = canvas.getContext("2d");
+
+    var history = [];
+    var blankCanvasStr = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAAGQCAYAAACtYdszAAANR0lEQVR4Xu3UAREAAAgCMelf2iA/GzA8do4AAQIEEgJLpBSSAAECBM7gewICBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQICAwfcDBAgQiAgY/EjRYhIgQMDg+wECBAhEBAx+pGgxCRAgYPD9AAECBCICBj9StJgECBAw+H6AAAECEQGDHylaTAIECBh8P0CAAIGIgMGPFC0mAQIEDL4fIECAQETA4EeKFpMAAQIG3w8QIEAgImDwI0WLSYAAAYPvBwgQIBARMPiRosUkQIDAAwr5AZG3a+adAAAAAElFTkSuQmCC";
+    $("#download_truth").attr('href', img_truth_tranform);
+    $("#download_mask").attr('href', blankCanvasStr);
+
 
     var undoRedo = {
         undoneItems: [],
@@ -70,6 +79,7 @@ $(document).ready(function(){
     };
 
     $("#myCanvas").mousedown(function(e){
+
         myDrawing.nextWidth = document.getElementById("idLineSize").value;
         myDrawing.currentStartX = e.pageX - this.offsetLeft;
         myDrawing.currentStartY = e.pageY - this.offsetTop;
@@ -309,8 +319,8 @@ $(document).ready(function(){
                         myDrawing.movingShape.objColor,
                         myDrawing.movingShape.objWidth,
                         "circle"));
-                    myDrawing.tempShape.radiusX = myDrawing.movingShape.radiusX
-                    myDrawing.tempShape.radiusY = myDrawing.movingShape.radiusY
+                    myDrawing.tempShape.radiusX = myDrawing.movingShape.radiusX;
+                    myDrawing.tempShape.radiusY = myDrawing.movingShape.radiusY;
 
                     myDrawing.tempShape.draw(context, myDrawing.tempShape);
                 }
@@ -320,6 +330,7 @@ $(document).ready(function(){
 
     $("#myCanvas").mouseup(function(e){
         myDrawing.isDrawing = false;
+
         if(myDrawing.tempShape !== undefined){
             myDrawing.allShapes.push(myDrawing.tempShape);
         }
@@ -441,8 +452,8 @@ $(document).ready(function(){
         centerX : undefined,
         centerY : undefined,
         draw: function(context, obj){
-            var radiusX = obj.radiusX
-            radiusY = obj.radiusY
+            var radiusX = obj.radiusX;
+            radiusY = obj.radiusY;
             centerX = obj.startX + obj.radiusX,
                 centerY = obj.startY + obj.radiusY,
                 step = 0.01,
@@ -461,7 +472,7 @@ $(document).ready(function(){
                     centerY + radiusY * Math.sin(a));
             }
             context.closePath();
-            context.stroke();
+            context.fill();
         },
         findMe: function(x, y, obj){
             var xa = [];
@@ -843,26 +854,50 @@ $(document).ready(function(){
                 myDrawing.drawAllShapes(context);
             },
             error: function (xhr, err) {
-                console.log("somthing whent wrong");
+                console.log("somthing went wrong");
             }
         });
     };
+
     $("#fill").click(function () {
+        $("#download_truth").prop('disabled', true);
+        $("#download_btn_icon").hide();
+        $("#fill_icon").hide();
+        $("#fill_loader").show();
+        $("#fill_btn_loader").show();
+        $("#fill_btn_loader1").show();
 
-        var div = $('<div id="div"></div>');
-        var img = $('<img id=".." style="margin: 10px; border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
-        console.log(canvas.toDataURL("image/png"));
-        img.attr('src', canvas.toDataURL("image/png"));
-        img.attr('width', "100");
-        img.attr('height', "100");
-        img.css("margin", "10px");
-        div.css("border-color", "white");
-        div.css("border-width", "5px");
-        div.css("border-radius", "2px");
-        div.css("background-color", "red");
-        img.appendTo(div);
-        div.appendTo('#history');
+        var hist = canvas.toDataURL("image/png");
+        $("#download_mask").attr('href', hist);
 
+        if(hist!==blankCanvasStr){
+            if(history.includes(hist)){
+                var indexOfHist = hist.indexOf(hist);
+                delete history[indexOfHist];
+            }
+
+            history.unshift(hist);
+            $('.hist_img_btn').remove();
+            console.log(history);
+            console.log("length: " + history.length);
+            for(var i = 0;i<history.length;i++){
+                if(history[i]!==undefined){
+                    var id = "img_hist:" + i;
+                    var div = $('<div class="btn hist_img_btn" style="background-color: transparent; border-width: 1px; border-color: rgba(255, 255, 255, .3)"></div>');
+                    var img = $('<img style="border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
+
+                    img.attr('id', id);
+                    img.attr('class', 'hist_img');
+                    img.attr('src', history[i]);
+                    img.attr('width', "100");
+                    img.attr('height', "100");
+                    div.css("margin", "4px");
+
+                    img.appendTo(div);
+                    div.appendTo('#history');
+                }
+            }
+        }
         var mask = canvas.toDataURL();
         $.ajax({
             type: "POST",
@@ -875,9 +910,18 @@ $(document).ready(function(){
             success: function(data){
                 $("#resultCanvasArea").css('background', 'url(' + data.final_data + ')');
                 $('#resultCanvasArea').css('backgroundSize', 'cover');
+                $("#fill_loader").hide();
+                $("#fill_btn_loader").hide();
+                $("#fill_btn_loader1").hide();
+                $("#download_btn_icon").show();
+                $("#fill_icon").show();
+
+                $("#download_truth").attr('href', data.final_data);
+
             }
         });
     });
+
 
     $("#resize").slider({
         value: 5,
@@ -888,25 +932,7 @@ $(document).ready(function(){
             $("#idLineSize").val(ui.value);
             $("#brush_value").html(ui.value);
         }
-
     });
-
-    // $("#tempbtn").click(function () {
-    //     var div = $('<div id="div"></div>');
-    //     var img = $('<img id=".." style="margin: 10px; border-color: black; border-radius: 2px; border-radius: 2px;">'); //Equivalent: $(document.createElement('img'))
-    //     console.log(canvas.toDataURL("image/png"));
-    //     img.attr('src', canvas.toDataURL("image/png"));
-    //     img.attr('width', "100");
-    //     img.attr('height', "100");
-    //     img.css("margin", "10px");
-    //     div.css("border-color", "white");
-    //     div.css("border-width", "5px");
-    //     div.css("border-radius", "2px");
-    //     div.css("background-color", "red");
-    //     img.appendTo(div);
-    //     div.appendTo('#history');
-    // })
-
 });
 
 
