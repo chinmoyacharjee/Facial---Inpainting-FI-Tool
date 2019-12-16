@@ -1,6 +1,6 @@
 .sidenav {
     height: 100%;
-    width: 130px;
+    width: 140px;
     position: fixed;
     z-index: 1;
     top: 0;
@@ -16,7 +16,8 @@
     padding: 0px 10px;
 }
 
-
+#resultCanvas { position:relative } /* Make this a positioned parent */
+#fill_loader     { position:absolute; top:40%; left:40%px; }
 
 /*.footer {*/
 /*position: fixed;*/
