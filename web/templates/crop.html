@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Crop and Align Image</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,700" rel="stylesheet"/>
+  <link href="{{url_for('static', filename='vendors2/css/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
+
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/open-iconic-bootstrap.min.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/animate.css')}}" />
+
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.carousel.min.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.theme.default.min.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/magnific-popup.css')}}" />
+
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/aos.css')}}" />
+
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/ionicons.min.css')}}" />
+
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/bootstrap-datepicker.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/jquery.timepicker.css')}}" />
+
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/flaticon.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/icomoon.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/style.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='css/fi2.css')}}" />
+</head>
+
+<body>
+<h2 style="text-align: center;"><a href="/" style="color: white">Facial Inpainting</a></h2>
+
+<section class="">
+
+  <div class="container" style="padding-left: 10%;padding-right: 10%;">
+    <br>
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="row">
+          <div class="col-8" id="editCanvasArea">
+            <canvas id="stcanvas" width="580" height="500" style="cursor: move;"></canvas>
+            <div class="row">
+              <div>
+                <div style=" background-color: rgba(15, 104, 72, 0.3);">
+                  <button class="btn" style="background-color: transparent" id="zoom_in">
+                    <i class="fas fa-search-plus fa-1x text-white-100"
+                       style="color: whitesmoke;"
+                    ></i>
+                  </button>
+                  <button class="btn" style="background-color: transparent" id="zoom_out">
+                    <i class="fas fa-search-minus fa-1x text-white-100" style="color: whitesmoke;"> </i>
+                  </button>
+                  <input type="number" id="img_resize" value="0"  min="-1500" max="1500"  style="text-align: center; background-color:transparent; color: white; width: 66px; border-top: 1px; border-left: 1px; border-right: 1px;">
+                  <button class="btn" style="background-color: transparent" id="right_rotate">
+                    <i class="fas fa-undo fa-1x text-white-100" style="color: whitesmoke;"></i>
+                  </button>
+                  <button class="btn"  style="background-color: transparent" id="left_rotate">
+                    <i class="fas fa-redo fa-1x text-white-100" style="color: whitesmoke;"></i>
+                  </button>
+                  <input type="number" id="img_rotate" value="0" min="-360" max="360" style="text-align: center; background-color:transparent; color: white; width: 66px; border-top: 1px; border-left: 1px; border-right: 1px;" >
+                  <div class="choose_file">
+                    <button type="button" class="btn btn-danger" style="margin-top: -2px; width: 250px">Upload
+                      <i class="fas fa-upload fa-1x text-white-100"
+                         style="color: whitesmoke;"
+                      ></i>
+                    </button>
+                    <input name="img" type="file" id="file" accept="image/*" />
+                  </div>
+                </div>
+
+                <canvas id="hidden_canvas" width="580" height="500" hidden></canvas>
+
+                Rotate:
+                <div  id="rotat"></div>
+                Resize:
+                <div id="resize"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-4" id="croppedCanvasArea" style=" margin:auto;">
+            <canvas id="croppedCanvas" width="362" height= "362"></canvas>
+            <form method="post" action="/temp">
+              <input type="text" id="file_data"  name="file_data" hidden>
+              <button type="submit" id= "cropbtn" class="btn btn-danger" style="margin-right: -98px; float: right;">Crop
+                <i class="fas fa-crop fa-1x text-white-100"
+                   style="color: whitesmoke;"
+                ></i></button>
+            </form>
+          </div>
+        </div>
+        <br>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{url_for('static', filename='vendors2/js/jquery.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery-migrate-3.0.1.min.js')}}"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"
+        integrity="sha256-T0Vest3yCU7pafRw9r+settMBX6JkKN06dqBnpQ8d30=" crossorigin="anonymous"></script>
+<script src='http://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js'></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="{{url_for('static', filename='js/crop.js')}}"></script>
+</body>
+</html>

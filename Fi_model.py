@@ -13,11 +13,37 @@ lambda_rec: 20.0
 loadSize: [266, 266]
 lr: 0.0001
 """
+import os
+import torch
+import sys
 class FI():
     def __init__(self, is_train):
-        self.pths = ['E', 'G', 'D', 'D_rec']
+        self.pths = ['encoder' , 'generator', 'discriminator', 'discriminator_rec']
         self.pth_dir = "/models/"
 
+        self.encoder = create_encoder(gpu_ids=[0])
+        self.generator = create_generator(gpu_ids=[0])
+        self.discriminator = create_dicriminator(gpu_ids=[0])
+        self.discriminator_rec = create_dicriminator(gpu_ids=[0])
+
+        self.load_models()
+
+
+    def check_value(self):
+        # new_path = './models/' + self.pths[0] + '.pth'
+        # prev_path = './models/FI_net_' + self.pths[0] + '.pth'
+        # model_new = torch.load(new_path)
+        # model_prev = torch.load(prev_path)
+        # prev_values = []
+        # for key, value in model_prev.items():
+        #     prev_values.append(value)
+        #
+        # new_values = []
+        # for key, value in model_new.items():
+        #     new_values.append(value)
+
+        # print(new_values[0])
+        # print(prev_values[0])
         self.loss_names = ['kl_rec', 'kl_g', 'app_rec', 'app_g', 'ad_g', 'img_d', 'ad_rec', 'img_d_rec']
 
         self.gpu_ids = [0]
@@ -69,6 +95,65 @@ class FI():
         self.scale_mask = task.scale_pyramid(self.mask, self.output_scale)
 
 
+        for it in self.pths:
+
+            new_path = './models/' + it + '.pth'
+            prev_path = './models/FI_net_' + it + '.pth'
+
+            model_new = torch.load(new_path)
+            model_prev = torch.load(prev_path)
+
+            prev_values = []
+            for key, value in model_prev.items():
+                prev_values.append(value)
+
+            new_values = []
+            for key, value in model_new.items():
+                new_values.append(value)
+
+            for i in range(len(new_values)):
+                print(torch.equal(new_values[i], prev_values[i]))
+
+
+
+
+    def save_dict(self):
+
+        torch.save(self.encoder.state_dict(), './models/encoder.pth')
+        torch.save(self.generator.state_dict(), './models/generator.pth')
+        torch.save(self.discriminator.state_dict(), './models/discriminator.pth')
+        torch.save(self.discriminator_rec.state_dict(), './models/discriminator_rec.pth')
+
+        for it in self.pths:
+
+            new_path = './models/' + it + '.pth'
+            prev_path = './models/FI_net_' + it + '.pth'
+
+            model_new = torch.load(new_path)
+            model_prev = torch.load(prev_path)
+
+            values = []
+            for key, value in model_prev.items():
+                values.append(value)
+
+            i = 0
+            for key, _ in model_new.items():
+                model_new[key] = values[i]
+                i += 1
+
+            torch.save(model_new, new_path)
+
+        # values = []
+        # for key, _ in encoder_prev.items():
+        #     prev_k_list.append(key)
+        #
+        # for key, _ in encoder_new.items():
+        #     new_k_list.append(key)
+        #
+        # print(len(new_k_list), len(prev_k_list))
+        #
+        # for i in range(len(new_k_list)):
+        #     print("{} --- {}".format(new_k_list[i], prev_k_list[i]))
     def get_encoder_distribution(self, distributions):
         """Calculate encoder distribution for img_m, img_c"""
         # get distribution
@@ -204,9 +289,18 @@ class FI():
         self.opt_generator.step()
 
     def load_models(self):
+        net = None
         for pth in self.pths:
-            path = self.pth_dir + 'FI/' + pth
+            print(os.path.dirname(sys.argv[0])
+                  )
+            # print(os.listdir('../'))
 
+            network = pth + '.pth'
+            network_path = os.path.join('../models/', network)
+            net = getattr(self, pth)
+            net.load_state_dict(torch.load(network_path))
+            # net.cuda()
+            net.eval()
     def test_getattr(self):
         a = getattr(self, 'pths')
         print(a)

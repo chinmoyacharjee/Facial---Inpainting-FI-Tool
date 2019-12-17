@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Facial Inpainting</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,700" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
+
+    <link href="{{url_for('static', filename='vendors2/css/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+          rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/open-iconic-bootstrap.min.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/animate.css')}}" />
+
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.carousel.min.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/owl.theme.default.min.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/magnific-popup.css')}}" />
+
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/aos.css')}}" />
+
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/ionicons.min.css')}}" />
+
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/bootstrap-datepicker.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/jquery.timepicker.css')}}" />
+
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/flaticon.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/icomoon.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='vendors2/css/style.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='css/fi.css')}}" />
+
+</head>
+
+<body>
+<div class="page">
+    <section class="home-slider owl-carousel js-fullheight">
+        <div class="slider-item js-fullheight">
+            <div class="overlay"></div>
+            <div class="container">
+                <div class="row slider-text align-items-center text-center justify-content-center" data-scrollax-parent="true">
+                    <div class="col-md-12 ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                        <p><a href="#" class="scroll">A Face Reconstruction Tool</a></p>
+                        <h1 class="mb-3" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Facial Inpainting</h1>
+                        <br>
+                        <form method="get" action="/crop">
+
+                            <button type="submit" class="btn btn-lg btn-danger" style="border-radius: 30px;">Deep Down and Upload Face Image</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-item js-fullheight">
+            <div class="overlay"></div>
+            <div class="container">
+                <div class="row slider-text align-items-center text-center justify-content-center" data-scrollax-parent="true">
+                    <div class="col-md-12 ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                        <p><a href="#" class="scroll">Inpaint Masked Portion of the Image</a></p>
+                        <h1 class="mb-3" data-scrollax="properties: {translateY: '30%', opacity: 1.6}">In Content Aware Way</h1>
+                        <br>
+                        <form method="get" action="/crop">
+                            <button href="crop/" type="submit" class="btn btn-lg btn-danger" style="border-radius: 30px;">Explore the Magic of Inpainting</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- END slider -->
+    <!-- loader -->
+
+</div>
+<!--brush_size-->
+
+<script src="{{url_for('static', filename='vendors2/js/jquery.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery-migrate-3.0.1.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/popper.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/bootstrap.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery.easing.1.3.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"
+        integrity="sha256-T0Vest3yCU7pafRw9r+settMBX6JkKN06dqBnpQ8d30=" crossorigin="anonymous"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery.waypoints.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery.stellar.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/owl.carousel.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery.magnific-popup.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/aos.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery.animateNumber.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/scrollax.min.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/bootstrap-datepicker.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/jquery.timepicker.min.js')}}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+<script src="{{url_for('static', filename='vendors2/js/google-map.js')}}"></script>
+<script src="{{url_for('static', filename='vendors2/js/main.js')}}"></script>
+<script src="{{url_for('static', filename='js/base.js')}}"></script>
+<script src="{{url_for('static', filename='js/canvasPaint.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
+<script>
+
+</script>
+
+</body>
+</html>

@@ -53,4 +53,13 @@ class Generator(nn.Module):
             out = torch.cat([out, output], dim=1)
             i += 1
 
+        # for i in range(len(self.decoder_blocks_1_4)):
+        #     out = self.decoder_blocks_1_4[i](out)
+        #     if(i==1):
+        #         out, attention = self.attention_layer(out, f_e, mask)
+        #     output = self.output_1_4[i](out)
+        #     results.append(output)
+        #     out = torch.cat([out, output], dim=1)
+
+
         return results, attention
