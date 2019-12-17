@@ -36,7 +36,6 @@ $(document).ready(function(){
     $("#download_truth").attr('href', img_truth_tranform);
     $("#download_mask").attr('href', blankCanvasStr);
 
-
     var undoRedo = {
         undoneItems: [],
         popItem: function(){

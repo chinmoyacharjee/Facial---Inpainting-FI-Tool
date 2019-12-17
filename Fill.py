@@ -35,7 +35,7 @@ def tensor2im(image_tensor, bytes=255.0, imtype=np.uint8):
     return image_numpy.astype(imtype)
 
 def init_model():
-    fi = FI()
+    fi = FI(False)
     return  fi
 
 

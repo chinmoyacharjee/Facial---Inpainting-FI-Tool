@@ -25,6 +25,19 @@ class FI():
         self.generator = create_generator(gpu_ids=[0])
         self.discriminator = create_dicriminator(gpu_ids=[0])
         self.discriminator_rec = create_dicriminator(gpu_ids=[0])
+        if is_train:
+            self.L1loss = torch.nn.L1Loss()
+            self.L2loss = torch.nn.MSELoss()
+            self.GANloss = GANLoss()
+            self.opt_generator = torch.optim.Adam(
+                itertools.chain(filter(lambda p: p.requires_grad, self.generator.parameters()),
+                                (lambda p: p.requires_grad, self.encoder.parameters())), lr=0.0001, betas=(0.0, 0.999))
+            self.opt_discriminator = torch.optim.Adam(
+                itertools.chain(filter(lambda p: p.requires_grad, self.discriminator.parameters()),
+                                filter(lambda p: p.requires_grad, self.discriminator_rec.parameters())), lr=0.0001, betas=(0.0, 0.999))
+            self.optimizers = [self.opt_generator, self.opt_discriminator]
+
+            self.schedule()
 
         self.load_models()
 
@@ -55,19 +68,7 @@ class FI():
         self.discriminator_rec = create_dicriminator(gpu_ids=[0])
 
         # self.optimizers = []
-        if is_train:
-            self.L1loss = torch.nn.L1Loss()
-            self.L2loss = torch.nn.MSELoss()
-            self.GANloss = GANLoss()
-            self.opt_generator = torch.optim.Adam(
-                itertools.chain(filter(lambda p: p.requires_grad, self.generator.parameters()),
-                                (lambda p: p.requires_grad, self.encoder.parameters())), lr=0.0001, betas=(0.0, 0.999))
-            self.opt_discriminator = torch.optim.Adam(
-                itertools.chain(filter(lambda p: p.requires_grad, self.discriminator.parameters()),
-                                filter(lambda p: p.requires_grad, self.discriminator_rec.parameters())), lr=0.0001, betas=(0.0, 0.999))
-            self.optimizers = [self.opt_generator, self.opt_discriminator]
 
-        self.schedule()
 
     def schedule(self):
         def lambda_rule(epoch):
