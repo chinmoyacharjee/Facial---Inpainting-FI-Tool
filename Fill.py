@@ -23,8 +23,6 @@ transform2 = transforms.Compose([
 transform3 = transforms.Compose([
         transforms.ToTensor()])
 
-
-
 def tensor2im(image_tensor, bytes=255.0, imtype=np.uint8):
     if image_tensor.dim() == 3:
         image_numpy = image_tensor.cpu().float().numpy()
@@ -108,11 +106,6 @@ def high_resoluted():
     img_c = (1 - mask) * img_truth
 
     img_g = cv2.imread("img_g.png")
-
-    # You may need to convert the color.
-    # img_g = cv2.cvtColor(img_g, cv2.COLOR_BGR2RGB)
-    # img_g =cv2.resize(img_g,(1024,1024), interpolation=cv2.INTER_LINEAR)
-    # img_g = Image.fromarray(img_g)
 
     img_g = Image.open('img_g.png')
     img_g = transform2(img_g).cuda(0, async=True)
